@@ -3,8 +3,8 @@ import Image from "next/image";
 
 const title = "Health Trauma and Wellbeing Assistant for Bengali Seniors in Household: A Multimodal Approach";
 export const metadata: Metadata = {
-  title: "Research & Publications | Md. Zaed Hassan",
-  description: "First-author IEEE ICISET 2024 research on multimodal AI for elderly care, computer vision and Bengali conversational assistants.",
+  title: "Research | Md. Zaed Hassan",
+  description: "First-author research presented at ICISET 2024 on multimodal AI for elderly care, computer vision and Bengali conversational assistants.",
 };
 const video = "https://drive.google.com/file/d/1GallLc7fn8GVWrA1JfW0d-jLcKlRJI5-";
 const metrics = [["100+", "Survey participants"], ["2,961", "Custom medicine images"], ["21", "Medicine types"], ["10,793", "Fall detection images"]];
@@ -18,7 +18,7 @@ export default function Research() {
   return (
     <main id="main-content" className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
       <p className="text-sm font-semibold uppercase tracking-widest text-sky-300">Academic portfolio</p>
-      <h1 className="mt-4 text-4xl font-bold text-white sm:text-5xl">Research & Publications</h1>
+      <h1 className="mt-4 text-4xl font-bold text-white sm:text-5xl">Research</h1>
       <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">Applied artificial intelligence, computer vision and human-centered assistive technology.</p>
       <article className="mt-10 rounded-3xl border border-sky-400/30 bg-slate-900/80 p-6 sm:p-10">
         <p className="text-sm font-semibold text-sky-300">IEEE · ICISET 2024 · First author & conference presenter</p>
@@ -28,7 +28,6 @@ export default function Research() {
         <h3 className="mt-8 text-xl font-semibold text-white">Research overview</h3>
         <p className="mt-3 leading-8 text-slate-300">Our team developed a multimodal research prototype to support older adults living independently in Bangladesh. It combines medicine recognition, fall detection, reminders and conversational companionship in a single assistive system.</p>
         <div className="mt-6 flex flex-wrap gap-4">
-          <a className="rounded-lg bg-sky-400 px-5 py-3 font-semibold text-slate-950" href={"https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=" + encodeURIComponent(title)} target="_blank" rel="noopener noreferrer">Find paper on IEEE Xplore ↗</a>
           <a className="rounded-lg border border-white/20 px-5 py-3 text-white" href="https://www.linkedin.com/in/md-zaed-hassan/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
         </div>
       </article>
@@ -54,7 +53,7 @@ export default function Research() {
         <p className="mt-3 leading-7 text-slate-300">Presented at ICISET on 27 October 2024. The accompanying 22-slide presentation covers survey findings, model evaluation, prototype interface and future work. The BRAC University research poster is titled Medication Assistant Companion Bot for Elderly.</p>
         <a href="/assets/research/poster.webp" target="_blank" rel="noopener noreferrer" className="relative mt-6 block h-[480px] rounded-xl bg-slate-950"><Image src="/assets/research/poster.webp" alt="Medication Assistant Companion Bot for Elderly research poster" fill sizes="(max-width: 768px) 90vw, 1000px" className="object-contain" /></a>
         <div className="mt-4 flex flex-wrap gap-5 text-sky-300 underline"><a href="/assets/research/poster.pdf" target="_blank" rel="noopener noreferrer">View original poster PDF</a><a href="/assets/research/presentation.pdf" target="_blank" rel="noopener noreferrer">Open presentation PDF</a></div>
-        <iframe src="/assets/research/presentation.pdf" title="Original conference presentation" loading="lazy" className="mt-6 h-[600px] w-full rounded-xl border border-white/10" />
+        <div className="mt-6 rounded-xl border border-white/10 bg-slate-950 p-6"><p className="font-semibold text-white">Conference presentation · 22 slides</p><p className="mt-2 text-sm text-slate-300">Open the original presentation in a dedicated PDF viewer for readable slides and zoom controls.</p><a href="/assets/research/presentation.pdf" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-lg bg-sky-400 px-4 py-3 font-semibold text-slate-950">View presentation ↗</a></div>
       </section>
       <section className="mt-10 rounded-2xl border border-white/10 p-6">
         <h2 className="text-xl font-bold text-white">Suggested citation</h2>

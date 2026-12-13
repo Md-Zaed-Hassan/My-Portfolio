@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 const title = "Health Trauma and Wellbeing Assistant for Bengali Seniors in Household: A Multimodal Approach";
 export const metadata: Metadata = {
@@ -51,6 +52,9 @@ export default function Research() {
       <section className="mt-14 rounded-2xl border border-white/10 bg-slate-900 p-6">
         <h2 className="text-2xl font-bold text-white">Conference presentation & research poster</h2>
         <p className="mt-3 leading-7 text-slate-300">Presented at ICISET on 27 October 2024. The accompanying 22-slide presentation covers survey findings, model evaluation, prototype interface and future work. The BRAC University research poster is titled Medication Assistant Companion Bot for Elderly.</p>
+        <a href="/assets/research/poster.webp" target="_blank" rel="noopener noreferrer" className="relative mt-6 block h-[480px] rounded-xl bg-slate-950"><Image src="/assets/research/poster.webp" alt="Medication Assistant Companion Bot for Elderly research poster" fill sizes="(max-width: 768px) 90vw, 1000px" className="object-contain" /></a>
+        <div className="mt-4 flex flex-wrap gap-5 text-sky-300 underline"><a href="/assets/research/poster.pdf" target="_blank" rel="noopener noreferrer">View original poster PDF</a><a href="/assets/research/presentation.pdf" target="_blank" rel="noopener noreferrer">Open presentation PDF</a></div>
+        <iframe src="/assets/research/presentation.pdf" title="Original conference presentation" loading="lazy" className="mt-6 h-[600px] w-full rounded-xl border border-white/10" />
       </section>
       <section className="mt-10 rounded-2xl border border-white/10 p-6">
         <h2 className="text-xl font-bold text-white">Suggested citation</h2>

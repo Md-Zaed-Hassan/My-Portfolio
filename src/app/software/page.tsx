@@ -1,9 +1,7 @@
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata("/software", "Software Projects", "Public software engineering and development projects by Md. Zaed Hassan, including backend and AI interests.");
 import GitHubProjectsSection from "../../components/GitHubProjectsSection";
 
-export const metadata = {
-  title: "Software Projects",
-  description: "Public software repositories and development projects by Md. Zaed Hassan.",
-};
 
 export default function SoftwarePage() {
   return (

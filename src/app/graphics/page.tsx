@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata("/graphics", "Graphic Design", "Graphic design portfolio of Md. Zaed Hassan.");
 // FILE: src/app/graphics/page.tsx
 
 import DesignGallery from '../../components/DesignGallery';

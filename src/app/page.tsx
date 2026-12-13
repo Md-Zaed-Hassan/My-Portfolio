@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata("", "Software Engineer & Applied AI Researcher", "Md. Zaed Hassan (Shams), software engineer at LEADS Corporation and BRAC University CSE graduate. Enterprise FinTech, C#, .NET, Oracle PL/SQL and multimodal AI research.");
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,6 +12,7 @@ const focusAreas = [
 export default function Home() {
   return (
     <main id="main-content" className="mx-auto w-full max-w-6xl px-5 pb-20 pt-14 sm:px-8 lg:pt-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"ProfilePage","url":"https://md-zaed-hassan.vercel.app","mainEntity":{"@type":"Person","@id":"https://md-zaed-hassan.vercel.app/#person","name":"Md. Zaed Hassan","alternateName":["Md Zaed Hassan","Md. Zaed Hassan Shams"],"url":"https://md-zaed-hassan.vercel.app","image":"https://md-zaed-hassan.vercel.app/profile.jpg","jobTitle":"Software Engineer","worksFor":{"@type":"Organization","name":"LEADS Corporation"},"alumniOf":{"@type":"CollegeOrUniversity","name":"BRAC University"},"sameAs":["https://github.com/Md-Zaed-Hassan","https://www.linkedin.com/in/md-zaed-hassan/"],"knowsAbout":["C#","ASP.NET","Oracle PL/SQL","FinTech","Computer Vision","Retrieval-Augmented Generation"]}}).replace(/</g, "\\u003c") }} />
       <section aria-labelledby="hero-title" className="grid items-center gap-10 border-b border-white/10 pb-16 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div>
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.24em] text-sky-300">Software Engineer · AI Researcher · Computer Science Graduate</p>
@@ -18,7 +21,7 @@ export default function Home() {
             Building enterprise software and researching applied artificial intelligence.
           </p>
           <p className="mt-5 max-w-2xl leading-8 text-slate-300">
-            I am a software engineer interested in backend development, enterprise software, and AI/ML.
+            I am a software engineer at LEADS Corporation in Bangladesh and a Computer Science and Engineering graduate of BRAC University. My enterprise FinTech work involves C#, ASP.NET, Oracle PL/SQL and backend development. My applied AI research explores computer vision and retrieval-augmented generation.
             My work and interests also extend to video editing and graphic design, connecting technical problem-solving with visual communication.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -41,7 +44,7 @@ export default function Home() {
         <p className="text-sm font-semibold uppercase tracking-widest text-sky-300">Featured research · IEEE ICISET 2024</p>
         <h2 className="mt-3 text-2xl font-bold text-white">Multimodal AI for Bengali elderly care</h2>
         <p className="mt-3 leading-7 text-slate-300">First author and conference presenter. Our research combines computer vision, medicine recognition, fall detection and retrieval-augmented conversational AI.</p>
-        <Link href="/research" className="mt-6 inline-block rounded-lg bg-sky-400 px-5 py-3 font-semibold text-slate-950">Explore research & publications →</Link>
+        <Link href="/research" className="mt-6 inline-block rounded-lg bg-sky-400 px-5 py-3 font-semibold text-slate-950">Explore research →</Link>
       </section>
       <section aria-labelledby="focus-title" className="py-16">
         <div className="mb-8">
@@ -60,7 +63,7 @@ export default function Home() {
 
       <section aria-labelledby="explore-title" className="rounded-2xl border border-white/10 bg-slate-900/80 p-7 sm:p-10">
         <h2 id="explore-title" className="text-2xl font-semibold text-white">Explore my work</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-slate-300">Browse my public software repositories, graphic design gallery, and résumé. Explore my published research and conference presentation as well.</p>
+        <p className="mt-3 max-w-2xl leading-7 text-slate-300">Browse my public software repositories, graphic design gallery, and résumé. Explore my conference research and conference presentation as well.</p>
         <div className="mt-7 flex flex-wrap gap-5">
           <Link href="/software" className="font-semibold text-sky-300 underline-offset-4 hover:underline">Software projects →</Link>
           <Link href="/graphics" className="font-semibold text-sky-300 underline-offset-4 hover:underline">Graphic design →</Link>

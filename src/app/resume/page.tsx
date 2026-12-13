@@ -1,11 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata("/resume", "Résumé", "Professional résumé of Md. Zaed Hassan, software engineer in Bangladesh with enterprise FinTech and applied AI research experience.");
 import Image from "next/image";
 
 const resumeUrl = "/resume/Md_Zaed_Hassan_resume.pdf";
 
-export const metadata = {
-  title: "Résumé",
-  description: "View or download the résumé of software engineer Md. Zaed Hassan.",
-};
 
 export default function ResumePage() {
   return (

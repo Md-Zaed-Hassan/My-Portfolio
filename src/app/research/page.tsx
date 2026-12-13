@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata("/research", "Multimodal AI Research", "First-author ICISET 2024 conference research on Bengali elderly care, YOLOv8 medicine recognition, fall detection and retrieval-augmented generation.");
 import Image from "next/image";
 import DocumentViewer from "@/components/DocumentViewer";
 
 const title = "Health Trauma and Wellbeing Assistant for Bengali Seniors in Household: A Multimodal Approach";
-export const metadata: Metadata = {
-  title: "Research | Md. Zaed Hassan",
-  description: "First-author research presented at ICISET 2024 on multimodal AI for elderly care, computer vision and Bengali conversational assistants.",
-};
 const video = "https://drive.google.com/file/d/1GallLc7fn8GVWrA1JfW0d-jLcKlRJI5-";
 const metrics = [["100+", "Survey participants"], ["2,961", "Custom medicine images"], ["21", "Medicine types"], ["10,793", "Fall detection images"]];
 const modules = [

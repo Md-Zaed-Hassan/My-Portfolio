@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata("/achievements", "Achievements & Certifications", "IEEE CS BDC Summer Symposium 2025 eighth-place team recognition, technical training, business concepts and volunteering by Md. Zaed Hassan.");
 import Link from "next/link";
 import Image from "next/image";
 import DocumentViewer from "@/components/DocumentViewer";
 
-export const metadata: Metadata = { title: "Achievements & Certifications | Md. Zaed Hassan", description: "Research recognition, business innovation, technical training and community engagement." };
 const groups = [
   {title:"Technical certifications & training",items:[
     ["Java (Basic)","HackerRank · September 2024 · Skill certification"],

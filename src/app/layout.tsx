@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Roboto } from "next/font/google";
 import "@/app/globals.css";
 import ResponsiveNav from "@/components/ResponsiveNav";
@@ -50,6 +51,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${roboto.className} min-h-screen antialiased`}>
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-NSFDN7YZWN" strategy="afterInteractive" />
+        <Script id="portfolio-ga4" strategy="afterInteractive">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){window.dataLayer.push(arguments);}
+          gtag("js", new Date());
+          gtag("config", "G-NSFDN7YZWN", { allow_google_signals: false, allow_ad_personalization_signals: false });
+        `}</Script>
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <ResponsiveNav />
         {children}

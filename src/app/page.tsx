@@ -12,10 +12,10 @@ export default function Home() {
     <main id="main-content" className="mx-auto w-full max-w-6xl px-5 pb-20 pt-14 sm:px-8 lg:pt-24">
       <section aria-labelledby="hero-title" className="grid items-center gap-10 border-b border-white/10 pb-16 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div>
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.24em] text-sky-300">Software Engineer · Computer Science Graduate</p>
+          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.24em] text-sky-300">Software Engineer · AI Researcher · Computer Science Graduate</p>
           <h1 id="hero-title" className="max-w-3xl text-5xl font-bold tracking-tight text-white sm:text-6xl">Md. Zaed Hassan</h1>
           <p className="mt-6 max-w-2xl text-xl leading-relaxed text-slate-200 sm:text-2xl">
-            Building enterprise applications and exploring scalable backend systems.
+            Building enterprise software and researching applied artificial intelligence.
           </p>
           <p className="mt-5 max-w-2xl leading-8 text-slate-300">
             I am a software engineer interested in backend development, enterprise software, and AI/ML.
@@ -37,6 +37,12 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="mt-10 rounded-2xl border border-sky-400/30 bg-slate-900 p-7 sm:p-10">
+        <p className="text-sm font-semibold uppercase tracking-widest text-sky-300">Featured research · IEEE ICISET 2024</p>
+        <h2 className="mt-3 text-2xl font-bold text-white">Multimodal AI for Bengali elderly care</h2>
+        <p className="mt-3 leading-7 text-slate-300">First author and conference presenter. Our research combines computer vision, medicine recognition, fall detection and retrieval-augmented conversational AI.</p>
+        <Link href="/research" className="mt-6 inline-block rounded-lg bg-sky-400 px-5 py-3 font-semibold text-slate-950">Explore research & publications →</Link>
+      </section>
       <section aria-labelledby="focus-title" className="py-16">
         <div className="mb-8">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-sky-300">Professional interests</p>
@@ -54,7 +60,7 @@ export default function Home() {
 
       <section aria-labelledby="explore-title" className="rounded-2xl border border-white/10 bg-slate-900/80 p-7 sm:p-10">
         <h2 id="explore-title" className="text-2xl font-semibold text-white">Explore my work</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-slate-300">Browse my public software repositories, graphic design gallery, and résumé. Links to research or publications can be added when there is verifiable work to share.</p>
+        <p className="mt-3 max-w-2xl leading-7 text-slate-300">Browse my public software repositories, graphic design gallery, and résumé. Explore my published research and conference presentation as well.</p>
         <div className="mt-7 flex flex-wrap gap-5">
           <Link href="/software" className="font-semibold text-sky-300 underline-offset-4 hover:underline">Software projects →</Link>
           <Link href="/graphics" className="font-semibold text-sky-300 underline-offset-4 hover:underline">Graphic design →</Link>

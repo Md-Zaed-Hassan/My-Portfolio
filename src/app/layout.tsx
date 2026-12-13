@@ -10,6 +10,7 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://md-zaed-hassan.vercel.app"),
   title: {
     default: "Md. Zaed Hassan | Software Engineer",
     template: "%s | Md. Zaed Hassan",

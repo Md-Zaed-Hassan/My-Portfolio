@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Md. Zaed Hassan — Portfolio
 
-## Getting Started
+Personal portfolio for Md. Zaed Hassan, software engineer and computer science graduate. It presents engineering interests, public GitHub projects, a résumé, video editing, and graphic design work.
 
-First, run the development server:
+## Technology
+
+- Next.js 15 (App Router), React 19, TypeScript and JavaScript
+- Tailwind CSS 4
+- GitHub's public REST API for the public repository gallery
+
+## Local development
+
+Requires a Node.js version supported by Next.js 15 (Node.js 18.18 or later).
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
 
-## Learn More
+These commands must be run in a development or CI environment; passing results have not been verified for this update.
 
-To learn more about Next.js, take a look at the following resources:
+## Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `/` — Professional introduction, interests and contact
+- `/software` — Live public GitHub repository listing
+- `/resume` — Résumé preview and downloadable PDF
+- `/graphics` — Existing graphic design gallery
+- `/video` — Video editing section
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The software gallery displays only public, non-fork, non-archived projects. It uses existing GitHub descriptions and does not invent screenshots or achievements. The gallery depends on the public GitHub API and may be subject to rate limits.
 
-## Deploy on Vercel
+## Updating content
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Landing page: `src/app/page.tsx`
+- Navigation: `src/components/ResponsiveNav.jsx`
+- Global styling: `src/app/globals.css`
+- Resume asset: `public/resume/Md_Zaed_Hassan_resume.pdf`
+- Project gallery: `src/components/GitHubProjectsSection.jsx`
+- Search/social metadata: `src/app/layout.tsx`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Publish only factual academic or professional accomplishments. Confirm the résumé is current before sharing it publicly.
+
+## Deployment
+
+Deploy to a Next.js-compatible runtime with `npm ci && npm run build` and `npm run start`, or through the existing host's standard Next.js deployment process. Preserve the previous release for rollback. A live domain is not configured in this repository's documented setup, so no canonical URL or sitemap host is assumed.

@@ -1,0 +1,32 @@
+name: Patch Next.js
+on:
+  push:
+    branches: [feature/portfolio-professional-refresh]
+    paths: [.github/workflows/patch-next.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/portfolio-professional-refresh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --save-exact next@15
+      - run: npm install --save-dev --save-exact eslint-config-next@15
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "fix(security): update Next.js 15 and lockfile"
+            git push origin HEAD:feature/portfolio-professional-refresh
+          fi

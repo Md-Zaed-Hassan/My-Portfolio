@@ -1,59 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  /* This rule was causing the background image to be overridden */
-  /* background: var(--background); */
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  
-  /* Applying custom background and cursor globally to the entire body */
-  background-image: url('/images/wallpaperflare.com_wallpaper.jpg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed; /* Keeps the background in a fixed position while scrolling */
-  background-repeat: no-repeat;
-  
-  /* Hide the default cursor */
-  cursor: none !important;
+  margin: 0;
+  color: #e2e8f0;
+  background: radial-gradient(ellipse at 18% 0%, #142f4c 0%, #0b1728 35%, #080f1d 78%);
+  min-height: 100vh;
 }
 
-/* Add a subtle dark overlay to ensure text is readable over the new background */
-body::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.4);
-  z-index: -1;
-  pointer-events: none; /* Add this line to allow cursor to pass through the overlay */
+a, button {
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Styles for the new custom cursor element */
-#custom-cursor {
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 4px;
+}
+
+.skip-link {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 32px;
-  height: 32px;
-  background-image: url('/cursors/cursor.png');
-  background-size: contain;
-  background-repeat: no-repeat;
-  pointer-events: none; /* Allows clicks to pass through the cursor */
-  z-index: 9999; /* Ensure the custom cursor is always on top */
-  transition: transform 0.1s ease-out; /* Smooth follow effect */
+  top: -5rem;
+  left: 1rem;
+  z-index: 100;
+  padding: .75rem 1rem;
+  border-radius: .5rem;
+  color: #0f172a;
+  background: #7dd3fc;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }

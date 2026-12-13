@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = { title: "Achievements & Certifications | Md. Zaed Hassan", description: "Research recognition, business innovation, technical training and community engagement." };
 const groups = [
@@ -16,6 +17,10 @@ const groups = [
     ["Dhaka Literary Festival","Volunteer · 2023"]
   ]}
 ];
+const certificates = [
+["ieee-8th-place","IEEE CS BDC Symposium — 8th Place"],["iciset","ICISET conference certificate"],["java-basic","Java Basic"],["course-certificate","Course certificate"],["data-cleaning","Data Cleaning"],["ai-bootcamp","AI Agent Bootcamp"],["google-analytics","Google Analytics"],["yorokobi","Yorokobi Utshob"],["bongo-marathon","Bongo Marathon"],["event-certificate","Event certificate"]
+];
+const decks = [["joy-to-infinity.pptx","JOY to Infinity"],["tuition-mate.pptx","Tuition Mate"],["afsos-qualifier.pptx","Afsos qualifier"],["afsos-semifinal-part-1.pdf","Afsos semifinal — Part 1"],["afsos-semifinal-part-2.pdf","Afsos semifinal — Part 2"]];
 export default function Achievements() {
   return <main id="main-content" className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
     <p className="text-sm font-semibold uppercase tracking-widest text-sky-300">Beyond engineering</p>
@@ -35,6 +40,8 @@ export default function Achievements() {
       </div>
     </section>
     {groups.map(group => <section key={group.title} className="mt-14"><h2 className="text-3xl font-bold text-white">{group.title}</h2><div className="mt-6 grid gap-4 sm:grid-cols-2">{group.items.map(([name,detail]) => <article key={name} className="rounded-2xl border border-white/10 bg-slate-900 p-6"><h3 className="text-lg font-semibold text-white">{name}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{detail}</p></article>)}</div></section>)}
+    <section className="mt-14"><h2 className="text-3xl font-bold text-white">Original certificates</h2><p className="mt-3 text-slate-300">Select a certificate to view its full-resolution image.</p><div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{certificates.map(([file,label]) => <a key={file} href={`/assets/certificates/${file}.webp`} target="_blank" rel="noopener noreferrer" className="overflow-hidden rounded-2xl border border-white/10 bg-slate-900 hover:border-sky-400"><div className="relative aspect-[4/3] bg-slate-950"><Image src={`/assets/certificates/${file}.webp`} alt={label} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw" className="object-contain p-2" /></div><p className="p-4 font-semibold text-white">{label} ↗</p></a>)}</div></section>
+    <section className="mt-14"><h2 className="text-3xl font-bold text-white">Original business presentations</h2><div className="mt-6 grid gap-5 sm:grid-cols-2">{decks.map(([file,label]) => <article key={file} className="rounded-xl border border-white/10 bg-slate-900 p-5"><h3 className="font-semibold text-white">{label}</h3>{file.endsWith(".pdf") && <iframe src={`/assets/business/${file}`} title={label} loading="lazy" className="mt-4 h-80 w-full rounded-lg" />}<a href={`/assets/business/${file}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sky-300 underline">{file.endsWith(".pdf") ? "Open PDF" : "Download PowerPoint"} ↗</a></article>)}</div></section>
     <section className="mt-14"><h2 className="text-3xl font-bold text-white">Supporting material</h2><iframe className="mt-6 aspect-video w-full rounded-2xl border border-white/10 bg-slate-900" src="https://drive.google.com/file/d/1h0RzFGEUu2jIkF1FQ5g_rjDHTbkPFeST/preview" title="Portfolio supporting material" loading="lazy" allowFullScreen /><a className="mt-4 inline-block text-sky-300 underline" href="https://drive.google.com/file/d/1h0RzFGEUu2jIkF1FQ5g_rjDHTbkPFeST/view" target="_blank" rel="noopener noreferrer">Open supporting material in Google Drive ↗</a></section>
   </main>;
 }

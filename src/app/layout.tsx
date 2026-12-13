@@ -1,37 +1,60 @@
-// FILE: src/app/layout.tsx
-
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "@/app/globals.css";
 import ResponsiveNav from "@/components/ResponsiveNav";
-import InteractiveBackground from "@/components/InteractiveBackground";
 
 const roboto = Roboto({
-  weight: ['400', '500', '700', '900'],
-  style: ['normal', 'italic'],
-  subsets: ['latin'],
-  display: 'swap',
+  weight: ["400", "500", "700", "900"],
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Shams's Portfolio",
-  description: "Software Engineer & Video Editor Portfolio",
+  title: {
+    default: "Md. Zaed Hassan | Software Engineer",
+    template: "%s | Md. Zaed Hassan",
+  },
+  description:
+    "Portfolio of Md. Zaed Hassan, a software engineer and computer science graduate interested in enterprise applications, backend engineering, and AI/ML.",
+  keywords: [
+    "Md. Zaed Hassan",
+    "Software Engineer",
+    "Backend Engineering",
+    "Enterprise Applications",
+    "C#",
+    ".NET",
+    "AI",
+    "Machine Learning",
+  ],
+  authors: [{ name: "Md. Zaed Hassan" }],
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    title: "Md. Zaed Hassan | Software Engineer",
+    description:
+      "Software engineering, enterprise applications, AI/ML interests, and creative work.",
+    images: [{ url: "/profile.jpg", alt: "Md. Zaed Hassan" }],
+  },
+  twitter: {
+    card: "summary",
+    title: "Md. Zaed Hassan | Software Engineer",
+    description: "Software engineering, enterprise applications, and AI/ML interests.",
+    images: ["/profile.jpg"],
+  },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      </head>
-      <body className={`${roboto.className} pt-20 antialiased`}>
-        <InteractiveBackground />
+      <body className={`${roboto.className} min-h-screen antialiased`}>
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         <ResponsiveNav />
         {children}
+        <footer className="mx-auto max-w-6xl border-t border-white/10 px-5 py-7 text-sm text-slate-400 sm:px-8">
+          © {new Date().getFullYear()} Md. Zaed Hassan · <a href="mailto:mdzaedhassansams@gmail.com" className="underline underline-offset-4 hover:text-white">Contact</a>
+        </footer>
       </body>
     </html>
   );

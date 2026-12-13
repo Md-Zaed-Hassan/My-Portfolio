@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
+  { href: "/research", label: "Research" },
   { href: "/software", label: "Projects" },
   { href: "/video", label: "Video" },
   { href: "/graphics", label: "Design" },
@@ -37,7 +38,7 @@ export default function ResponsiveNav() {
         <button type="button" className="rounded-md border border-white/30 px-4 py-2 text-sm font-semibold text-white md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-controls="portfolio-nav-links" aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? "Close" : "Menu"}
         </button>
-        <ul id="portfolio-nav-links" className={`${open ? "flex" : "hidden"} absolute left-0 right-0 top-full flex-col gap-1 border-b border-white/10 bg-slate-950 px-5 py-5 md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0`}>
+        <ul id="portfolio-nav-links" className={`${open ? "flex" : "hidden"} absolute left-0 right-0 top-full flex-col gap-1 border-b border-white/10 bg-slate-950 px-5 py-5 md:static md:flex md:flex-row md:items-center md:gap-2 md:border-0 md:bg-transparent md:p-0`}>
           {links.map(({ href, label }) => (
             <li key={href}>
               <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)} className={`block rounded-md px-3 py-2 text-sm font-semibold transition hover:bg-white/10 hover:text-sky-300 ${pathname === href ? "text-sky-300" : "text-slate-200"}`}>

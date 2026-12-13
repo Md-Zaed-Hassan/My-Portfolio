@@ -1,110 +1,57 @@
-// src/components/ResponsiveNav.jsx
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-const ResponsiveNav = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+const links = [
+  { href: "/software", label: "Projects" },
+  { href: "/video", label: "Video" },
+  { href: "/graphics", label: "Design" },
+  { href: "/resume", label: "Résumé" },
+];
+
+export default function ResponsiveNav() {
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onEscape = (event) => {
+      if (event.key === "Escape") setOpen(false);
     };
-    handleResize(); // Set initial value
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const handleLinkClick = () => {
-    setIsMobileMenuOpen(false);
-  };
-
-  const linkClass = (path) => `
-    text-white transition-all duration-300 hover:text-purple-400 hover:scale-110
-    ${pathname === path ? 'text-purple-400 scale-110' : ''}
-  `;
+    document.addEventListener("keydown", onEscape);
+    return () => document.removeEventListener("keydown", onEscape);
+  }, [open]);
 
   return (
-    <>
-      {/* Mobile-only hamburger menu button and logo header */}
-      {isMobile && (
-        <header className="fixed top-0 left-0 w-full p-6 z-[60] md:hidden flex justify-between items-center bg-white/5 backdrop-blur-md">
-          <button
-            onClick={() => setIsMobileMenuOpen(true)}
-            className="p-3 rounded-full bg-white/5 backdrop-blur-md focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all duration-300 transform hover:scale-110"
-          >
-            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-            </svg>
-          </button>
-          <Link href="/">
-            <span className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 drop-shadow-lg transition-colors hover:scale-105">
-              Shams&apos;s Portfolio
-            </span>
-          </Link>
-        </header>
-      )}
-
-      {/* Desktop Navigation (disappears on hover) */}
-      {!isMobile && (
-        <nav
-          className={`fixed top-0 left-0 w-full p-6 z-50 transition-all duration-300 ${isHovered ? 'bg-white/5 backdrop-blur-md opacity-100' : 'bg-transparent opacity-5 hover:opacity-100'}`}
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          <div className="flex justify-between items-center">
-            {/* Logo / Your Name */}
-            <Link href="/">
-              <span className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 drop-shadow-lg transition-colors hover:scale-105">
-                Shams&apos;s Portfolio
-              </span>
-            </Link>
-            {/* Navigation Links */}
-            <ul className="flex gap-6 md:gap-8 text-lg font-medium">
-              <li><Link href="/software"><span onClick={handleLinkClick} className={linkClass('/software')}>Software Engineer</span></Link></li>
-              <li><Link href="/video"><span onClick={handleLinkClick} className={linkClass('/video')}>Video Editor</span></Link></li>
-              <li><Link href="/graphics"><span onClick={handleLinkClick} className={linkClass('/graphics')}>Graphics Designer</span></Link></li>
-              <li><Link href="/resume"><span onClick={handleLinkClick} className={linkClass('/resume')}>Resume</span></Link></li>
-            </ul>
-          </div>
-        </nav>
-      )}
-
-      {/* Mobile Sidebar Menu (fixed on screen, visible on button click) */}
-      <div
-        className={`fixed top-0 left-0 h-full w-64 p-6 z-[50] bg-white/5 backdrop-blur-md transition-all duration-300 transform ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
-      >
-        <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 drop-shadow-lg mb-8 pt-20">
-          Shams&apos;s Portfolio
-        </h1>
-        <ul className="flex flex-col gap-4 text-lg font-medium">
-          <li><Link href="/software"><span onClick={handleLinkClick} className={linkClass('/software')}>Software Engineer</span></Link></li>
-          <li><Link href="/video"><span onClick={handleLinkClick} className={linkClass('/video')}>Video Editor</span></Link></li>
-          <li><Link href="/graphics"><span onClick={handleLinkClick} className={linkClass('/graphics')}>Graphics Designer</span></Link></li>
-          <li><Link href="/resume"><span onClick={handleLinkClick} className={linkClass('/resume')}>Resume</span></Link></li>
-        </ul>
-        <button
-          onClick={() => setIsMobileMenuOpen(false)}
-          className="absolute top-6 right-6 text-white text-4xl focus:outline-none transition-all duration-300 transform hover:rotate-90"
-        >
-          &times;
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/95 backdrop-blur-lg">
+      <nav aria-label="Main navigation" className="mx-auto flex min-h-18 max-w-6xl items-center justify-between gap-5 px-5 py-4 sm:px-8">
+        <Link href="/" className="text-lg font-bold tracking-tight text-white hover:text-sky-300">
+          Md. Zaed Hassan
+        </Link>
+        <button type="button" className="rounded-md border border-white/30 px-4 py-2 text-sm font-semibold text-white md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-controls="portfolio-nav-links" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? "Close" : "Menu"}
         </button>
-      </div>
-
-      {/* Mobile Backdrop */}
-      {isMobileMenuOpen && (
-        <div
-          onClick={() => setIsMobileMenuOpen(false)}
-          className="fixed inset-0 z-[49] bg-black bg-opacity-50 transition-opacity duration-300"
-        />
-      )}
-    </>
+        <ul id="portfolio-nav-links" className={`${open ? "flex" : "hidden"} absolute left-0 right-0 top-full flex-col gap-1 border-b border-white/10 bg-slate-950 px-5 py-5 md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0`}>
+          {links.map(({ href, label }) => (
+            <li key={href}>
+              <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)} className={`block rounded-md px-3 py-2 text-sm font-semibold transition hover:bg-white/10 hover:text-sky-300 ${pathname === href ? "text-sky-300" : "text-slate-200"}`}>
+                {label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <a href="mailto:mdzaedhassansams@gmail.com" className="block rounded-md bg-sky-400 px-4 py-2 text-center text-sm font-bold text-slate-950 transition hover:bg-sky-300">
+              Contact
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
   );
-};
-
-export default ResponsiveNav;
+}

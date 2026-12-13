@@ -41,7 +41,7 @@ export default function Research() {
       <section className="mt-14">
         <h2 className="text-3xl font-bold text-white">Reported model evaluation</h2>
         <div className="mt-6 overflow-x-auto rounded-xl border border-white/10"><table className="w-full text-left text-sm text-slate-200"><thead className="bg-slate-800"><tr>{["Model","Precision","Recall","mAP@50","mAP@50–95"].map(x => <th key={x} scope="col" className="p-4">{x}</th>)}</tr></thead><tbody>{[["Medicine detection","0.90","0.80","0.88","0.84"],["Fall detection","0.874","0.812","0.888","0.585"]].map(row => <tr key={row[0]} className="border-t border-white/10">{row.map((x,i) => i===0 ? <th key={i} scope="row" className="p-4">{x}</th> : <td key={i} className="p-4">{x}</td>)}</tr>)}</tbody></table></div>
-        <p className="mt-4 text-sm leading-6 text-slate-400">Metrics from the paper's methodology section. Prototype evaluation is not clinical validation; medicine detection covered 21 types and fall detection requires sufficient camera visibility.</p>
+        <p className="mt-4 text-sm leading-6 text-slate-400">Metrics from the paper&apos;s methodology section. Prototype evaluation is not clinical validation; medicine detection covered 21 types and fall detection requires sufficient camera visibility.</p>
       </section>
       <section className="mt-14">
         <h2 className="text-3xl font-bold text-white">Prototype demonstration</h2>

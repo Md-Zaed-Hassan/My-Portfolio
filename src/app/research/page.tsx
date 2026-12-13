@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import DocumentViewer from "@/components/DocumentViewer";
 
 const title = "Health Trauma and Wellbeing Assistant for Bengali Seniors in Household: A Multimodal Approach";
 export const metadata: Metadata = {
@@ -51,9 +52,9 @@ export default function Research() {
       <section className="mt-14 rounded-2xl border border-white/10 bg-slate-900 p-6">
         <h2 className="text-2xl font-bold text-white">Conference presentation & research poster</h2>
         <p className="mt-3 leading-7 text-slate-300">Presented at ICISET on 27 October 2024. The accompanying 22-slide presentation covers survey findings, model evaluation, prototype interface and future work. The BRAC University research poster is titled Medication Assistant Companion Bot for Elderly.</p>
-        <a href="/assets/research/poster.webp" target="_blank" rel="noopener noreferrer" className="relative mt-6 block h-[480px] rounded-xl bg-slate-950"><Image src="/assets/research/poster.webp" alt="Medication Assistant Companion Bot for Elderly research poster" fill sizes="(max-width: 768px) 90vw, 1000px" className="object-contain" /></a>
-        <div className="mt-4 flex flex-wrap gap-5 text-sky-300 underline"><a href="/assets/research/poster.pdf" target="_blank" rel="noopener noreferrer">View original poster PDF</a><a href="/assets/research/presentation.pdf" target="_blank" rel="noopener noreferrer">Open presentation PDF</a></div>
-        <div className="mt-6 rounded-xl border border-white/10 bg-slate-950 p-6"><p className="font-semibold text-white">Conference presentation · 22 slides</p><p className="mt-2 text-sm text-slate-300">Open the original presentation in a dedicated PDF viewer for readable slides and zoom controls.</p><a href="/assets/research/presentation.pdf" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-lg bg-sky-400 px-4 py-3 font-semibold text-slate-950">View presentation ↗</a></div>
+        <div className="relative mt-6 h-[600px] rounded-xl bg-slate-950"><Image src="/assets/research/poster.webp" alt="Original research poster" fill sizes="100vw" className="object-contain" /></div>
+        
+        <DocumentViewer title="Conference presentation" folder="/assets/slides/presentation" count={22} />
       </section>
       <section className="mt-10 rounded-2xl border border-white/10 p-6">
         <h2 className="text-xl font-bold text-white">Suggested citation</h2>

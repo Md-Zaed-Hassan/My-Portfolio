@@ -1,5 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata("", "Software Engineer & Applied AI Researcher", "Md. Zaed Hassan (Shams), software engineer at LEADS Corporation and BRAC University CSE graduate. Enterprise FinTech, C#, .NET, Oracle PL/SQL and multimodal AI research.");
+export const metadata = {
+  ...pageMetadata("", "Software Engineer & Applied AI Researcher", "Md. Zaed Hassan (Shams), software engineer at LEADS Corporation and BRAC University CSE graduate. Enterprise FinTech, C#, .NET, Oracle PL/SQL and multimodal AI research."),
+  title: { absolute: "Md Zaed Hassan | Software Engineer & Applied AI Researcher" },
+};
 import Image from "next/image";
 import Link from "next/link";
 

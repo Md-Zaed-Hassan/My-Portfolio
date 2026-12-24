@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "@/app/globals.css";
 import ResponsiveNav from "@/components/ResponsiveNav";
+import AnalyticsConsent from "@/components/AnalyticsConsent";
+import Link from "next/link";
 
 const roboto = Roboto({
   weight: ["400", "500", "700", "900"],
@@ -28,6 +30,7 @@ export const metadata: Metadata = {
     "Machine Learning",
   ],
   authors: [{ name: "Md. Zaed Hassan" }],
+  verification: { google: "bCaqBqKabXEWHzQbWIuh6NbuFeeUk19zYVf-OGOtfSE" },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
@@ -55,6 +58,10 @@ export default function RootLayout({
         {children}
         <footer className="mx-auto max-w-6xl border-t border-white/10 px-5 py-7 text-sm text-slate-400 sm:px-8">
           © {new Date().getFullYear()} Md. Zaed Hassan · <a href="mailto:mdzaedhassansams@gmail.com" className="underline underline-offset-4 hover:text-white">Contact</a>
+          <span className="mx-2" aria-hidden="true">·</span>
+          <Link href="/privacy" className="underline underline-offset-4 hover:text-white">Privacy</Link>
+          <span className="mx-2" aria-hidden="true">·</span>
+          <AnalyticsConsent />
         </footer>
       </body>
     </html>

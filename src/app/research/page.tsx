@@ -2,8 +2,23 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata("/research", "Multimodal AI Research", "First-author ICISET 2024 conference research on Bengali elderly care, YOLOv8 medicine recognition, fall detection and retrieval-augmented generation.");
 import Image from "next/image";
 import DocumentViewer from "@/components/DocumentViewer";
+import ResearchDemo from "@/components/ResearchDemo";
 
 const title = "Health Trauma and Wellbeing Assistant for Bengali Seniors in Household: A Multimodal Approach";
+const paperSchema = {
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://md-zaed-hassan.vercel.app/research#paper",
+  name: title,
+  headline: title,
+  url: "https://md-zaed-hassan.vercel.app/research",
+  author: [
+    { "@type": "Person", "@id": "https://md-zaed-hassan.vercel.app/#person", name: "Md. Zaed Hassan", sameAs: "https://orcid.org/0009-0001-3383-4306" },
+    ...["Md. Al-Amin", "Tamzid Islam", "Md. Khalilur Rhaman", "Sayantan Roy Arko"].map(name => ({ "@type": "Person", name })),
+  ],
+  description: "Multimodal research prototype to support older adults living independently in Bangladesh, combining medicine recognition, fall detection, reminders and conversational companionship.",
+  keywords: ["Computer vision", "YOLOv8", "Retrieval-augmented generation", "Elderly care", "Assistive technology"],
+};
 const video = "https://drive.google.com/file/d/1GallLc7fn8GVWrA1JfW0d-jLcKlRJI5-";
 const metrics = [["100+", "Survey participants"], ["2,961", "Custom medicine images"], ["21", "Medicine types"], ["10,793", "Fall detection images"]];
 const modules = [
@@ -15,6 +30,7 @@ const modules = [
 export default function Research() {
   return (
     <main id="main-content" className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(paperSchema).replace(/</g, "\\u003c") }} />
       <p className="text-sm font-semibold uppercase tracking-widest text-sky-300">Academic portfolio</p>
       <h1 className="mt-4 text-4xl font-bold text-white sm:text-5xl">Research</h1>
       <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">Applied artificial intelligence, computer vision and human-centered assistive technology.</p>
@@ -27,6 +43,7 @@ export default function Research() {
         <p className="mt-3 leading-8 text-slate-300">Our team developed a multimodal research prototype to support older adults living independently in Bangladesh. It combines medicine recognition, fall detection, reminders and conversational companionship in a single assistive system.</p>
         <div className="mt-6 flex flex-wrap gap-4">
           <a className="rounded-lg border border-white/20 px-5 py-3 text-white" href="https://www.linkedin.com/in/md-zaed-hassan/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+          <a className="rounded-lg border border-white/20 px-5 py-3 text-white" href="https://orcid.org/0009-0001-3383-4306" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
         </div>
       </article>
       <section className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Research dataset highlights">
@@ -43,7 +60,7 @@ export default function Research() {
       </section>
       <section className="mt-14">
         <h2 className="text-3xl font-bold text-white">Prototype demonstration</h2>
-        <iframe className="mt-6 aspect-video w-full rounded-2xl border border-white/10 bg-black" src={video + "/preview"} title="Multimodal elderly care research prototype demonstration" loading="lazy" allow="autoplay; fullscreen" allowFullScreen />
+        <ResearchDemo url={video} />
         <a className="mt-4 inline-block font-semibold text-sky-300 underline" href={video + "/view"} target="_blank" rel="noopener noreferrer">Open demo video in Google Drive ↗</a>
       </section>
       <section className="mt-14 rounded-2xl border border-white/10 bg-slate-900 p-6">

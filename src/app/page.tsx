@@ -1,5 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata("", "Software Engineer & Applied AI Researcher", "Md. Zaed Hassan (Shams), software engineer at LEADS Corporation and BRAC University CSE graduate. Enterprise FinTech, C#, .NET, Oracle PL/SQL and multimodal AI research.");
+export const metadata = {
+  ...pageMetadata("", "Software Engineer & Applied AI Researcher", "Md. Zaed Hassan (Shams), software engineer at LEADS Corporation and BRAC University CSE graduate. Enterprise FinTech, C#, .NET, Oracle PL/SQL and multimodal AI research."),
+  title: { absolute: "Md Zaed Hassan | Software Engineer & Applied AI Researcher" },
+};
 import Image from "next/image";
 import Link from "next/link";
 
@@ -67,7 +70,7 @@ export default function Home() {
         <div className="mt-7 flex flex-wrap gap-5">
           <Link href="/software" className="font-semibold text-sky-300 underline-offset-4 hover:underline">Software projects →</Link>
           <Link href="/graphics" className="font-semibold text-sky-300 underline-offset-4 hover:underline">Graphic design →</Link>
-          <Link href="/video" className="font-semibold text-sky-300 underline-offset-4 hover:underline">Video editing →</Link>
+          <Link href="/achievements" className="font-semibold text-sky-300 underline-offset-4 hover:underline">Achievements →</Link>
         </div>
       </section>
     </main>

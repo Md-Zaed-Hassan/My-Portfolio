@@ -13,7 +13,7 @@ const paperSchema = {
   headline: title,
   url: "https://md-zaed-hassan.vercel.app/research",
   author: [
-    { "@type": "Person", "@id": "https://md-zaed-hassan.vercel.app/#person", name: "Md. Zaed Hassan" },
+    { "@type": "Person", "@id": "https://md-zaed-hassan.vercel.app/#person", name: "Md. Zaed Hassan", sameAs: "https://orcid.org/0009-0001-3383-4306" },
     ...["Md. Al-Amin", "Tamzid Islam", "Md. Khalilur Rhaman", "Sayantan Roy Arko"].map(name => ({ "@type": "Person", name })),
   ],
   description: "Multimodal research prototype to support older adults living independently in Bangladesh, combining medicine recognition, fall detection, reminders and conversational companionship.",
@@ -43,6 +43,7 @@ export default function Research() {
         <p className="mt-3 leading-8 text-slate-300">Our team developed a multimodal research prototype to support older adults living independently in Bangladesh. It combines medicine recognition, fall detection, reminders and conversational companionship in a single assistive system.</p>
         <div className="mt-6 flex flex-wrap gap-4">
           <a className="rounded-lg border border-white/20 px-5 py-3 text-white" href="https://www.linkedin.com/in/md-zaed-hassan/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+          <a className="rounded-lg border border-white/20 px-5 py-3 text-white" href="https://orcid.org/0009-0001-3383-4306" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
         </div>
       </article>
       <section className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Research dataset highlights">

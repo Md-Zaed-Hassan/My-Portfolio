@@ -15,7 +15,7 @@ const focusAreas = [
 export default function Home() {
   return (
     <main id="main-content" className="mx-auto w-full max-w-6xl px-5 pb-20 pt-14 sm:px-8 lg:pt-24">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"ProfilePage","url":"https://md-zaed-hassan.vercel.app","mainEntity":{"@type":"Person","@id":"https://md-zaed-hassan.vercel.app/#person","name":"Md. Zaed Hassan","alternateName":["Md Zaed Hassan","Md. Zaed Hassan Shams"],"url":"https://md-zaed-hassan.vercel.app","image":"https://md-zaed-hassan.vercel.app/profile.jpg","jobTitle":"Software Engineer","worksFor":{"@type":"Organization","name":"LEADS Corporation"},"alumniOf":{"@type":"CollegeOrUniversity","name":"BRAC University"},"sameAs":["https://github.com/Md-Zaed-Hassan","https://www.linkedin.com/in/md-zaed-hassan/"],"knowsAbout":["C#","ASP.NET","Oracle PL/SQL","FinTech","Computer Vision","Retrieval-Augmented Generation"]}}).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"ProfilePage","url":"https://md-zaed-hassan.vercel.app","mainEntity":{"@type":"Person","@id":"https://md-zaed-hassan.vercel.app/#person","name":"Md. Zaed Hassan","alternateName":["Md Zaed Hassan","Md. Zaed Hassan Shams","Md Zaed Hassan Shams"],"url":"https://md-zaed-hassan.vercel.app","image":"https://md-zaed-hassan.vercel.app/profile.jpg","jobTitle":"Software Engineer","worksFor":{"@type":"Organization","name":"LEADS Corporation"},"alumniOf":{"@type":"CollegeOrUniversity","name":"BRAC University"},"sameAs":["https://github.com/Md-Zaed-Hassan","https://www.linkedin.com/in/md-zaed-hassan/","https://orcid.org/0009-0001-3383-4306"],"knowsAbout":["C#","ASP.NET","Oracle PL/SQL","FinTech","Computer Vision","Retrieval-Augmented Generation"]}}).replace(/</g, "\\u003c") }} />
       <section aria-labelledby="hero-title" className="grid items-center gap-10 border-b border-white/10 pb-16 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div>
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.24em] text-sky-300">Software Engineer · AI Researcher · Computer Science Graduate</p>
@@ -35,6 +35,7 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300">
             <a href="https://github.com/Md-Zaed-Hassan" target="_blank" rel="noopener noreferrer" className="underline decoration-slate-500 underline-offset-4 hover:text-white">GitHub ↗</a>
             <a href="https://www.linkedin.com/in/md-zaed-hassan/" target="_blank" rel="noopener noreferrer" className="underline decoration-slate-500 underline-offset-4 hover:text-white">LinkedIn ↗</a>
+            <a href="https://orcid.org/0009-0001-3383-4306" target="_blank" rel="noopener noreferrer" className="underline decoration-slate-500 underline-offset-4 hover:text-white">ORCID ↗</a>
             <a href="https://www.hackerrank.com/profile/md_zaed_hassan" target="_blank" rel="noopener noreferrer" className="underline decoration-slate-500 underline-offset-4 hover:text-white">HackerRank ↗</a>
           </div>
         </div>

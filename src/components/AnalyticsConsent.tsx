@@ -32,6 +32,7 @@ function enableAnalytics() {
   }
   const layer = analytics.dataLayer ?? [];
   analytics.dataLayer = layer;
+  // eslint-disable-next-line prefer-rest-params -- Match the official Google tag command queue.
   const gtag: Gtag = function () { layer.push(arguments); };
   analytics.gtag = gtag;
   gtag("consent", "default", denied);
